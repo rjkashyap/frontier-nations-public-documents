@@ -1,0 +1,43 @@
+name: Organise public training documents
+on:
+  push:
+    branches: [main]
+    paths: ['inbox/**']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: organise-public-inbox
+  cancel-in-progress: false
+
+jobs:
+  propose:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Organise latest main and open a review PR
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh auth setup-git
+          git clone --branch main "https://github.com/$GITHUB_REPOSITORY.git" library
+          cd library
+          base=$(git rev-parse --short=12 HEAD)
+          branch="automation/organise-$base"
+          python3 scripts/organise.py
+          git add -- index.html training
+          if git diff --cached --quiet; then exit 0; fi
+          if ! git ls-remote --exit-code --heads origin "refs/heads/$branch" >/dev/null; then
+            git switch -c "$branch"
+            git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+              commit -m 'Organise public training uploads'
+            git push origin "HEAD:refs/heads/$branch"
+          fi
+          if [[ -z $(gh pr list --state all --head "$branch" --json number --jq '.[0].number // empty') ]]; then
+            gh pr create --base main --head "$branch" --title "Organise public training uploads ($base)" \
+              --body 'Review the suggested sections and public files. Inbox originals are preserved. Supersede older organiser PRs when they contain the same uploads.'
+          fi

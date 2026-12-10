@@ -1,0 +1,41 @@
+name: Deploy public training library
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['inbox/**']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: netlify-public-documents-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Build and deploy the approved revision
+        env:
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+          NETLIFY_SITE_ID: ${{ vars.NETLIFY_SITE_ID }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ -z "$NETLIFY_AUTH_TOKEN" || -z "$NETLIFY_SITE_ID" ]]; then
+            echo 'Deployment pending setup: NETLIFY_AUTH_TOKEN and NETLIFY_SITE_ID.'
+            exit 0
+          fi
+          gh auth setup-git
+          git clone --branch main "https://github.com/$GITHUB_REPOSITORY.git" library
+          cd library
+          sh scripts/build.sh
+          (cd dist && zip -qr ../site.zip .)
+          curl --silent --show-error --fail \
+            --header "Authorization: Bearer $NETLIFY_AUTH_TOKEN" \
+            --header 'Content-Type: application/zip' --data-binary @site.zip \
+            "https://api.netlify.com/api/v1/sites/$NETLIFY_SITE_ID/deploys" \
+            | jq -e '{id, state, ssl_url}'

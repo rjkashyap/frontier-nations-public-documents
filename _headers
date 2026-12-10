@@ -1,0 +1,9 @@
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: no-referrer
+  X-Frame-Options: DENY
+  Content-Security-Policy: default-src 'none'; style-src 'self'; frame-ancestors 'none'; base-uri 'none'
+/training/*/*.pdf
+  Content-Disposition: attachment
+/training/*/*.docx
+  Content-Disposition: attachment

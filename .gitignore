@@ -1,0 +1,4 @@
+/dist/
+/site.zip
+__pycache__/
+.agent-lock
