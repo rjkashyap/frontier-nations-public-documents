@@ -8,8 +8,10 @@ GitHub Actions needs the repository setting **Allow GitHub Actions to create and
 
 ## Build and deployment
 
-In a fresh checkout run `sh scripts/build.sh` and preview `dist/` with a static server. The build copies the static index, topic pages, assets and category folders. Netlify receives the ZIP by API from main. The upload includes the static response headers and excludes inbox and Git metadata.
+In a fresh checkout, run `sh scripts/build.sh` and preview `dist/` with a static server. The build copies the static index, topic pages, assets, headers and category folders. It excludes the inbox and Git metadata.
 
-Before provisioning, check team ownership, whether the public site already exists, and free capacity. Raj or the approved Netlify owner creates `frontiernations-public` with public production access and sets the repository variable `NETLIFY_SITE_ID`. Raj provisions `NETLIFY_AUTH_TOKEN` via the approved Doppler route. Proposed Doppler home, pending existing-config and access check: `fn-public-publishing/prd_public-documents`, name `NETLIFY_AUTH_TOKEN`. Confirm a supported transfer into the Actions secret before enabling deploys. Dispatch Deploy public training library after setup. Verify the returned deploy becomes ready, then check origin headers, home and each topic URL signed out.
+Once bootstrap PR #1 is merged, verify the Netlify team and available capacity, then look for an existing `frontiernations-public` project. Import `rjkashyap/frontier-nations-public-documents` from GitHub in the approved team, with `main` as the production branch. Read back the build command `sh scripts/build.sh` and publish directory `dist` from `netlify.toml`. Leave the repository root as the base directory. Set visitor access to Public. The Netlify GitHub integration builds pushes to main and requires no repository deployment secret.
+
+Verify the production deploy identifies the expected main commit, then open the homepage and topic pages signed out and confirm there is no password or SSO prompt. Check the response headers and confirm the inbox is excluded. Record the live URL and verification in issue #143 and the Resource Ledger.
 
 Rollback from Netlify to an approved prior deploy with Raj's approval. Keep the private sibling site and its credentials separate.
