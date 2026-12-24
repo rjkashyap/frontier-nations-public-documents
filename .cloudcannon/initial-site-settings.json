@@ -1,0 +1,11 @@
+{
+  "mode": "hosted",
+  "ssg": "other",
+  "build": {
+    "install_command": "true",
+    "build_command": "true",
+    "output_path": "site",
+    "preserve_output": false,
+    "include_git": false
+  }
+}
