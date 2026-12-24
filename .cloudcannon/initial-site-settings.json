@@ -1,0 +1,10 @@
+{
+  "mode": "hosted",
+  "ssg": "custom",
+  "build": {
+    "install_command": "true",
+    "build_command": "true",
+    "output_path": "site",
+    "preserve_output": true
+  }
+}

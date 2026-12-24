@@ -1,2 +1,12 @@
 # frontier-nations-public-documents
-Frontier Nations public training library
+Frontier Nations public training library.
+
+This repository is public. Only material cleared for public training belongs here. Never place personal details, private letters, credentials or unreviewed documents in any folder or branch.
+
+## Add a document
+Put your public-ready file in `inbox/` for later manual organisation; once reviewed, copy it into the relevant `site/topics/` folder and add its link to that topic's HTML page.
+
+## CloudCannon
+Use a separate Hosted Mode site linked to the review branch; choose Custom static generator, no dependency installation or HTML generation. The static output is `site/` (only publish that folder); if CloudCannon requires a command, use `true` and preserve the tracked output directory. Confirm the actual build settings/output in CloudCannon before sharing a URL. No GitHub Actions, external publishing automation, or form handlers. The default testing address is for review; indexing stays disabled until release is authorised. Do not commit private information, even in `inbox/`.
+
+Header/menu, logo references, colours and footer align with the existing public Frontier Nations website. Subscription intentionally links to the live article footer instead of duplicating its submission API on a second domain.
