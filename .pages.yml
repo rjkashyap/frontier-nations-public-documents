@@ -1,0 +1,34 @@
+# Q1719 isolated evaluation; the training pages are complete HTML documents.
+# Use source editing, not a rich-text round trip of the shared navigation shell.
+# No media upload paths, actions, or destructive file operations are configured.
+content:
+  - name: home
+    label: Training Library home (HTML source)
+    type: file
+    path: site/index.html
+    format: code
+    operations: false
+  - name: making_disciples
+    label: Making Disciples (HTML source)
+    type: file
+    path: site/topics/making-disciples/index.html
+    format: code
+    operations: false
+  - name: discovery_bible_study
+    label: Discovery Bible Study (HTML source)
+    type: file
+    path: site/topics/discovery-bible-study/index.html
+    format: code
+    operations: false
+  - name: church_planting
+    label: Church Planting (HTML source)
+    type: file
+    path: site/topics/church-planting/index.html
+    format: code
+    operations: false
+  - name: multiplying_leaders
+    label: Multiplying Leaders (HTML source)
+    type: file
+    path: site/topics/multiplying-leaders/index.html
+    format: code
+    operations: false
