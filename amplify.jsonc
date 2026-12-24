@@ -1,0 +1,30 @@
+{
+  "name": "frontier-nations-public-documents",
+  "deploy": {
+    "install": "true",
+    "build": "true",
+    "output_directory": "site"
+  },
+  "routes": {
+    "/": {
+      "to": "/index.html",
+      "status": 200
+    },
+    "/topics/church-planting/": {
+      "to": "/topics/church-planting/index.html",
+      "status": 200
+    },
+    "/topics/discovery-bible-study/": {
+      "to": "/topics/discovery-bible-study/index.html",
+      "status": 200
+    },
+    "/topics/making-disciples/": {
+      "to": "/topics/making-disciples/index.html",
+      "status": 200
+    },
+    "/topics/multiplying-leaders/": {
+      "to": "/topics/multiplying-leaders/index.html",
+      "status": 200
+    }
+  }
+}
